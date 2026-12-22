@@ -203,10 +203,10 @@ def _make_failure_signature(failure_type: str, output: str) -> str:
 def _build_failure_digest(output: str, failure_type: str, max_lines: int = 50) -> str:
     """Convert noisy pytest output into compact repair feedback for AutoCrit.
 
-    Включает:
-    - строки с ключевыми словами ошибок
-    - строки с префиксом 'E ' — это детали assert от pytest (actual vs expected)
-    - последние строки вывода как fallback
+    Includes:
+    - lines containing error-related keywords
+    - lines prefixed with 'E ' — pytest assertion details (actual vs. expected)
+    - the final output lines as a fallback
     """
     lines = output.splitlines()
     selected: list[str] = []
@@ -216,10 +216,10 @@ def _build_failure_digest(output: str, failure_type: str, max_lines: int = 50) -
         "ERROR",
         "AssertionError",
         "assert",
-        "E   ",       # детали assert: actual value, diff
-        "E  +",       # diff: что лишнее
-        "E  -",       # diff: чего не хватает
-        "E  ?",       # diff: указатель
+        "E   ",       # assertion details: actual value and diff
+        "E  +",       # diff: what is extra
+        "E  -",       # diff: what is missing
+        "E  ?",       # diff: diff marker
         "SyntaxError",
         "ImportError",
         "ModuleNotFoundError",
@@ -233,7 +233,7 @@ def _build_failure_digest(output: str, failure_type: str, max_lines: int = 50) -
         if any(key.lower() in line.lower() for key in capture_keywords):
             selected.append(line)
 
-    # если ничего не нашли — берём хвост вывода
+    # if no matches were found, use the end of the output
     if not selected:
         selected = lines[-max_lines:]
 
@@ -361,7 +361,7 @@ def run_tests(solution_path: str, test_path: str, timeout: int = 30) -> TestResu
             "PYTHONPATH": os.pathsep.join([solution_dir, test_dir, os.environ.get("PYTHONPATH", "")]),
         }
         result = subprocess.run(
-            # -vv даёт полный diff при ASSERTION_FAILURE — модель видит actual vs expected
+            # -vv provides the full diff for ASSERTION_FAILURE, allowing the model to see actual vs. expected
             [python, "-m", "pytest", test_path, "-vv", "--tb=short", "--no-header", f"--rootdir={test_dir}"],
             capture_output=True,
             text=True,

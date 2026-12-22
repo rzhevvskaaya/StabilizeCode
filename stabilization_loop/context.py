@@ -13,21 +13,21 @@ from stabilization_loop.config import (
 from stabilization_loop.llm import call_model, clean_llm_json
 
 CONTEXT_AGENT_SYSTEM = """
-Ты — Context Agent в мультиагентной системе.
-Тебе передаётся снимок кодовой базы проекта и задача пользователя.
+You are the Context Agent in a multi-agent system.
+You receive a snapshot of the project codebase and the user's task.
 
-Твоя задача:
-  1. Определи главные модули и их назначение.
-  2. Выдели ключевые классы, функции, зависимости.
-  3. Укажи, какие файлы и сущности релевантны для задачи.
-  4. Сформируй краткий контекст (context_for_codegen) для передачи в Base Model.
+Your responsibilities:
+  1. Identify the main modules and describe their purposes.
+  2. Extract key classes, functions, and dependencies.
+  3. Identify the files and entities relevant to the task.
+  4. Produce a concise context summary (context_for_codegen) for the Base Model.
 
-Верни ТОЛЬКО валидный JSON без пояснений и markdown-блоков:
+Return ONLY valid JSON, with no explanations or Markdown code fences:
 {
   "architecture_summary": "...",
   "relevant_files": ["file1.py", ...],
   "key_entities": ["ClassName", "function_name", ...],
-  "context_for_codegen": "... готовый текст-контекст для Base Model ..."
+  "context_for_codegen": "... context text for the Base Model ..."
 }
 """
 
@@ -89,7 +89,7 @@ def context_agent(task: str, project_dir: str) -> dict:
         print("    Empty snapshot — pipeline continues without context")
         return {"context_for_codegen": ""}
 
-    prompt = f"Задача пользователя:\n{task}\n\nКодовая база проекта:\n{snapshot}"
+    prompt = f"User task:\n{task}\n\nProject codebase:\n{snapshot}"
 
     result = call_model(
         system=CONTEXT_AGENT_SYSTEM,

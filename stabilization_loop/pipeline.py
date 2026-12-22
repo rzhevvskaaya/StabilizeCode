@@ -13,17 +13,6 @@ from stabilization_loop.supervisor import supervisor_profile
 from stabilization_loop.validation import prepare_and_test_llm_output
 
 
-def _snap(metrics: PipelineMetrics) -> dict:
-    tr = metrics.test_result
-    return {
-        "entropy": round(metrics.entropy, 3), "wmax": round(metrics.wmax, 3),
-        "es_score": round(metrics.es_score, 3), "stab_cycles": metrics.stab_cycles,
-        "escalated": metrics.escalated,
-        "test": {"passed": tr.passed, "tests_passed": tr.tests_passed, "tests_failed": tr.tests_failed,
-                 "tests_error": tr.tests_error, "failure_type": tr.failure_type, "digest": tr.digest[:4000]},
-    }
-
-
 def run_pipeline(
     task: str | None = None,
     solution_path: str = "output/solution.py",
@@ -33,8 +22,6 @@ def run_pipeline(
     use_context: bool = False,
     project_dir: str | None = None,
     verbose: bool = True,
-    on_event=None,
-    should_stop=None,
 ) -> dict:
     """
     Deterministic multi-agent pipeline with isolated pytest verification.
@@ -70,17 +57,6 @@ def run_pipeline(
     print(f"   Solution      : {solution_path}")
     print(f"   Tests         : {test_path or ('HumanEval' if humaneval_problem else '(syntax only)')}")
 
-    def emit(event: dict) -> None:
-        """Progress hook used by the web interface (no-op for CLI usage)."""
-        if on_event:
-            on_event(event)
-
-    def attempt(res, reason: str) -> None:
-        emit({"type": "attempt", "n": len(results), "agent": res.agent, "reason": reason,
-              "code": res.metadata.get("candidate_code", ""), "tokens": res.tokens,
-              "elapsed": round(res.elapsed, 2), "metrics": _snap(metrics)})
-
-    cancelled = False
     metrics = PipelineMetrics()
     history: list[str] = []
     results = []
@@ -96,9 +72,6 @@ def run_pipeline(
     print(f"\n   Task profile : {profile.get('profile', '')}")
     print(f"   ES score     : {metrics.es_score:.2f}")
     print(f"   Token budget : {token_budget}")
-
-    emit({"type": "profile", "profile": str(profile.get("profile", "")), "token_budget": token_budget,
-          "metrics": _snap(metrics)})
 
     # 2. Optional Context Agent
     enriched_task = task
@@ -123,15 +96,11 @@ def run_pipeline(
     current_code = base_result.metadata.get("candidate_code", "")
     history.append(current_code)
     results.append(base_result)
-    attempt(base_result, "Initial generation")
 
     # 4. Stabilization loop
     early_stop_types = {"TEST_FILE_ERROR", "TASK_TEST_MISMATCH"}
 
     for cycle in range(1, MAX_STAB_CYCLES + 1):
-        if should_stop and should_stop():
-            cancelled = True
-            break
         if metrics.test_result.passed:
             print("\n  Verification gate passed — stabilization is not needed")
             break
@@ -145,7 +114,6 @@ def run_pipeline(
             break
 
         print(f"\n  Tests not passed — stabilization cycle {cycle}/{MAX_STAB_CYCLES}")
-        wmax_before = metrics.wmax
         stab_result = stabilize(
             task,
             current_code,
@@ -159,12 +127,9 @@ def run_pipeline(
         current_code = stab_result.metadata.get("candidate_code", current_code)
         history.append(current_code)
         results.append(stab_result)
-        attempt(stab_result, f"Wmax={wmax_before:.2f} \u2265 threshold \u2192 Attenuation"
-                if "ttenuation" in stab_result.agent else "Tests failed \u2192 repair from error digest")
 
     # 5. Oracle final attempt if still failing
-    if (not cancelled and not (should_stop and should_stop())
-            and not metrics.test_result.passed and metrics.test_result.failure_type not in early_stop_types):
+    if not metrics.test_result.passed and metrics.test_result.failure_type not in early_stop_types:
         print("\n  FINAL ESCALATION -> Oracle Agent")
         oracle_result = oracle_agent(
             task, history, metrics,
@@ -185,9 +150,6 @@ def run_pipeline(
         history.append(current_code)
         metrics.register_test_result(tr)
         print(metrics.summary())
-        attempt(oracle_result, "Stabilization cycles exhausted or failure repeated \u2192 final attempt")
-    elif not metrics.test_result.passed and should_stop and should_stop():
-        cancelled = True
 
     elapsed = time.perf_counter() - t_total
     total_tokens = sum(r.tokens for r in results)
@@ -218,5 +180,4 @@ def run_pipeline(
         "task_spec": task_spec,
         "total_tokens": total_tokens,
         "elapsed_sec": round(elapsed, 2),
-        "cancelled": cancelled,
     }

@@ -1,0 +1,5 @@
+# Only for the semester-1 code (stabilization_loop/, hybrid_repair/, run.py)
+-r requirements.txt
+openai>=1.0.0
+python-dotenv>=1.0.0
+evalplus>=0.3.1

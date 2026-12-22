@@ -225,7 +225,7 @@
     "instance_id": "T009",
     "difficulty": "medium",
     "problem_statement": "chunk_list produces an incomplete result — some elements are missing from the output.",
-    "original_code": "def chunk_list(lst: list, size: int) -> list:\n    if size <= 0:\n        raise ValueError('size должен быть > 0')\n    result = []\n    for i in range(0, len(lst) - size, size):\n        result.append(lst[i:i + size])\n    return result\n",
+    "original_code": "def chunk_list(lst: list, size: int) -> list:\n    if size <= 0:\n        raise ValueError('size must be > 0')\n    result = []\n    for i in range(0, len(lst) - size, size):\n        result.append(lst[i:i + size])\n    return result\n",
     "tests": [
       {
         "name": "test_chunk_basic",
@@ -272,7 +272,7 @@
     "instance_id": "T011",
     "difficulty": "hard",
     "problem_statement": "RateLimiter.is_allowed() behaves incorrectly: it either blocks requests that should be allowed or allows requests that should be blocked. The sliding window logic appears to be broken.",
-    "original_code": "import time\n\nclass RateLimiter:\n    def __init__(self, max_calls: int, window_seconds: float):\n        self.max_calls = max_calls\n        self.window = window_seconds\n        self.calls = []  # должен быть deque\n\n    def is_allowed(self) -> bool:\n        now = time.time()\n        cutoff = now + self.window  # неверное направление окна\n        self.calls = [t for t in self.calls if t > cutoff]  # неверное условие\n        if len(self.calls) >= self.max_calls:\n            return False\n        self.calls.append(now)\n        return True\n",
+    "original_code": "import time\n\nclass RateLimiter:\n    def __init__(self, max_calls: int, window_seconds: float):\n        self.max_calls = max_calls\n        self.window = window_seconds\n        self.calls = []  # should be a deque\n\n    def is_allowed(self) -> bool:\n        now = time.time()\n        cutoff = now + self.window  # incorrect window direction\n        self.calls = [t for t in self.calls if t > cutoff]  # incorrect condition\n        if len(self.calls) >= self.max_calls:\n            return False\n        self.calls.append(now)\n        return True\n",
     "tests": [
       {
         "name": "test_rl_basic",
@@ -298,7 +298,7 @@
     "instance_id": "T012",
     "difficulty": "hard",
     "problem_statement": "LRUCache eviction policy is incorrect: it evicts the wrong entry when capacity is exceeded.",
-    "original_code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        # нет move_to_end → LRU-порядок не обновляется\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            del self.cache[key]\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=True)  # удаляет ПОСЛЕДНИЙ вместо первого\n",
+    "original_code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        # missing move_to_end: the LRU order is not updated\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            del self.cache[key]\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=True)  # removes the LAST item instead of the first\n",
     "tests": [
       {
         "name": "test_lru_basic",
@@ -324,7 +324,7 @@
     "instance_id": "T013",
     "difficulty": "hard",
     "problem_statement": "merge_intervals fails when intervals are not given in sorted order.",
-    "original_code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    # интервалы не сортируются\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start < last[1]:  # неверное условие: < вместо <=\n            last[1] = max(last[1], end)\n        else:\n            merged.append([start, end])\n    return merged\n",
+    "original_code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    # intervals are not sorted\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start < last[1]:  # incorrect condition: < should be <=\n            last[1] = max(last[1], end)\n        else:\n            merged.append([start, end])\n    return merged\n",
     "tests": [
       {
         "name": "test_merge_sorted",
@@ -350,7 +350,7 @@
     "instance_id": "T014",
     "difficulty": "hard",
     "problem_statement": "topological_sort returns an incorrect ordering — nodes appear in the wrong position or the result is incomplete.",
-    "original_code": "from collections import deque\n\ndef topological_sort(graph: dict) -> list:\n    in_degree = {}\n    for node in graph:\n        if node not in in_degree:\n            in_degree[node] = 0\n        for nei in graph[node]:\n            in_degree[nei] = in_degree.get(nei, 0) + 1\n\n    # стартуем с узлов у которых in_degree > 0 — неверно\n    q = deque([n for n, deg in in_degree.items() if deg > 0])\n    order = []\n    while q:\n        node = q.popleft()\n        order.append(node)\n        for nei in graph.get(node, []):\n            in_degree[nei] += 1  # неверно: нужно -= 1\n            if in_degree[nei] == 0:\n                q.append(nei)\n    return order\n",
+    "original_code": "from collections import deque\n\ndef topological_sort(graph: dict) -> list:\n    in_degree = {}\n    for node in graph:\n        if node not in in_degree:\n            in_degree[node] = 0\n        for nei in graph[node]:\n            in_degree[nei] = in_degree.get(nei, 0) + 1\n\n    # incorrectly start with nodes whose in_degree > 0\n    q = deque([n for n, deg in in_degree.items() if deg > 0])\n    order = []\n    while q:\n        node = q.popleft()\n        order.append(node)\n        for nei in graph.get(node, []):\n            in_degree[nei] += 1  # incorrect: should be -= 1\n            if in_degree[nei] == 0:\n                q.append(nei)\n    return order\n",
     "tests": [
       {
         "name": "test_topo_basic",
@@ -376,7 +376,7 @@
     "instance_id": "T015",
     "difficulty": "hard",
     "problem_statement": "shortest_path_bfs returns incorrect distances or enters an infinite loop on certain graphs.",
-    "original_code": "from collections import deque\n\ndef shortest_path_bfs(graph: dict, start: str, goal: str) -> int:\n    q = deque([(start, 0)])\n    visited = set()\n    while q:\n        node, dist = q.popleft()\n        if node in visited:  # проверяем после извлечения — слишком поздно\n            continue\n        visited.add(node)\n        if node == goal:\n            return dist\n        for nei in graph.get(node, []):\n            # не проверяем visited перед добавлением → дубли в очереди\n            q.append((nei, dist + 1))\n    return -1\n",
+    "original_code": "from collections import deque\n\ndef shortest_path_bfs(graph: dict, start: str, goal: str) -> int:\n    q = deque([(start, 0)])\n    visited = set()\n    while q:\n        node, dist = q.popleft()\n        if node in visited:  # checked after dequeue; this is too late\n            continue\n        visited.add(node)\n        if node == goal:\n            return dist\n        for nei in graph.get(node, []):\n            # visited is not checked before enqueueing, causing duplicates in the queue\n            q.append((nei, dist + 1))\n    return -1\n",
     "tests": [
       {
         "name": "test_bfs_basic",

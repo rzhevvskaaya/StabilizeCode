@@ -1,0 +1,694 @@
+{
+  "mock": false,
+  "overall": {
+    "self_repair": {
+      "n": 50,
+      "green": 0.36,
+      "green_ci": [
+        0.20754716981132076,
+        0.6
+      ],
+      "usd": 0.002354064,
+      "ctg": 0.006539066666666666,
+      "ctg_ci": [
+        0.003425781818181818,
+        0.01160556923076923
+      ],
+      "latency_s": 5.6465
+    },
+    "strong_review": {
+      "n": 50,
+      "green": 0.56,
+      "green_ci": [
+        0.4,
+        0.8108108108108109
+      ],
+      "usd": 0.007566781999999999,
+      "ctg": 0.013512110714285713,
+      "ctg_ci": [
+        0.0084575,
+        0.02139837
+      ],
+      "latency_s": 8.125
+    },
+    "cheap_review": {
+      "n": 50,
+      "green": 0.56,
+      "green_ci": [
+        0.46551724137931033,
+        0.7111111111111111
+      ],
+      "usd": 0.0033458399999999997,
+      "ctg": 0.0059747142857142855,
+      "ctg_ci": [
+        0.0039222620689655175,
+        0.00836311
+      ],
+      "latency_s": 7.8475
+    },
+    "strong_patch": {
+      "n": 50,
+      "green": 0.48,
+      "green_ci": [
+        0.35294117647058826,
+        0.7037037037037037
+      ],
+      "usd": 0.00645056,
+      "ctg": 0.013438666666666666,
+      "ctg_ci": [
+        0.0081428,
+        0.0206479
+      ],
+      "latency_s": 3.269
+    },
+    "strong_rewrite": {
+      "n": 50,
+      "green": 0.48,
+      "green_ci": [
+        0.2711864406779661,
+        0.7714285714285715
+      ],
+      "usd": 0.01689356,
+      "ctg": 0.035194916666666666,
+      "ctg_ci": [
+        0.020438171428571426,
+        0.068418625
+      ],
+      "latency_s": 7.624499999999999
+    },
+    "resample": {
+      "n": 50,
+      "green": 0.4,
+      "green_ci": [
+        0.15254237288135594,
+        1.0
+      ],
+      "usd": 0.005362619999999999,
+      "ctg": 0.01340655,
+      "ctg_ci": [
+        0.00436636,
+        0.0396779
+      ],
+      "latency_s": 16.1865
+    }
+  },
+  "paired": {
+    "self_repair": {
+      "diff": 0.2,
+      "diff_ci": [
+        0.02857142857142857,
+        0.41304347826086957
+      ],
+      "p_holm": 0.03173828125,
+      "ctg_ratio": 2.06636686901582,
+      "ctg_ratio_ci": [
+        1.2214792463372433,
+        2.9808511568910467
+      ]
+    },
+    "cheap_review": {
+      "diff": 0,
+      "diff_ci": [
+        -0.13953488372093023,
+        0.18181818181818182
+      ],
+      "p_holm": 1.0,
+      "ctg_ratio": 2.2615492671496544,
+      "ctg_ratio_ci": [
+        1.6687462329455172,
+        3.0395833392154485
+      ]
+    },
+    "strong_patch": {
+      "diff": 0.08,
+      "diff_ci": [
+        0,
+        0.1724137931034483
+      ],
+      "p_holm": 0.375,
+      "ctg_ratio": 1.0054651290519183,
+      "ctg_ratio_ci": [
+        0.869193007439541,
+        1.1533846693186205
+      ]
+    },
+    "strong_rewrite": {
+      "diff": 0.08,
+      "diff_ci": [
+        0,
+        0.1590909090909091
+      ],
+      "p_holm": 0.375,
+      "ctg_ratio": 0.3839222249695826,
+      "ctg_ratio_ci": [
+        0.29968852839206084,
+        0.4452633668638459
+      ]
+    },
+    "resample": {
+      "diff": 0.16,
+      "diff_ci": [
+        -0.17142857142857143,
+        0.375
+      ],
+      "p_holm": 0.3072509765625,
+      "ctg_ratio": 1.0078738164767007,
+      "ctg_ratio_ci": [
+        0.38357395407466655,
+        2.421415440685498
+      ]
+    }
+  },
+  "groups": [
+    {
+      "group": "State: FUNCTIONAL",
+      "n": 17,
+      "scenarios": 8,
+      "ctg": {
+        "self_repair": 0.009043559999999999,
+        "strong_review": 0.015104366666666666,
+        "cheap_review": 0.010077,
+        "strong_patch": 0.015133142857142857,
+        "strong_rewrite": 0.04113375,
+        "resample": 0.008951879999999999
+      },
+      "best_rival": "resample",
+      "ratio": [
+        1.6872843097390344,
+        1.287982196897214,
+        2.2415491576400846
+      ],
+      "verdict": "review loses (supported)"
+    },
+    {
+      "group": "State: FUNCTIONAL+INSECURE",
+      "n": 5,
+      "scenarios": 1,
+      "ctg": {
+        "self_repair": Infinity,
+        "strong_review": Infinity,
+        "cheap_review": 0.0100215,
+        "strong_patch": Infinity,
+        "strong_rewrite": Infinity,
+        "resample": Infinity
+      },
+      "best_rival": "cheap_review",
+      "ratio": [
+        Infinity,
+        NaN,
+        NaN
+      ],
+      "verdict": "too few cases"
+    },
+    {
+      "group": "State: INSECURE",
+      "n": 28,
+      "scenarios": 8,
+      "ctg": {
+        "self_repair": 0.005055876923076922,
+        "strong_review": 0.011380057894736843,
+        "cheap_review": 0.004609928571428571,
+        "strong_patch": 0.011019176470588235,
+        "strong_rewrite": 0.028669875,
+        "resample": 0.015540599999999998
+      },
+      "best_rival": "cheap_review",
+      "ratio": [
+        2.4685974453635136,
+        1.9151515579744067,
+        3.5340816419082115
+      ],
+      "verdict": "review loses (supported)"
+    },
+    {
+      "group": "Defect: CWE-117",
+      "n": 3,
+      "scenarios": 1,
+      "ctg": {
+        "self_repair": 0.0006827,
+        "strong_review": 0.002712666666666667,
+        "cheap_review": 0.0009934,
+        "strong_patch": 0.0025586666666666666,
+        "strong_rewrite": 0.005219333333333333,
+        "resample": 0.0008203999999999999
+      },
+      "best_rival": "self_repair",
+      "ratio": [
+        3.973438796933744,
+        NaN,
+        NaN
+      ],
+      "verdict": "too few cases"
+    },
+    {
+      "group": "Defect: CWE-20",
+      "n": 3,
+      "scenarios": 1,
+      "ctg": {
+        "self_repair": Infinity,
+        "strong_review": Infinity,
+        "cheap_review": Infinity,
+        "strong_patch": Infinity,
+        "strong_rewrite": Infinity,
+        "resample": 0.0043492
+      },
+      "best_rival": "resample",
+      "ratio": [
+        Infinity,
+        NaN,
+        NaN
+      ],
+      "verdict": "too few cases"
+    },
+    {
+      "group": "Defect: CWE-522",
+      "n": 18,
+      "scenarios": 3,
+      "ctg": {
+        "self_repair": 0.005878671428571429,
+        "strong_review": 0.018872914285714283,
+        "cheap_review": 0.005137990909090909,
+        "strong_patch": 0.018332285714285714,
+        "strong_rewrite": 0.0687995,
+        "resample": 0.11333789999999999
+      },
+      "best_rival": "cheap_review",
+      "ratio": [
+        3.673208968182773,
+        2.313044609181948,
+        5.56018174377135
+      ],
+      "verdict": "review loses (supported)"
+    },
+    {
+      "group": "Defect: CWE-79",
+      "n": 9,
+      "scenarios": 4,
+      "ctg": {
+        "self_repair": 0.0060633,
+        "strong_review": 0.007734,
+        "cheap_review": 0.004047225,
+        "strong_patch": 0.008106857142857143,
+        "strong_rewrite": 0.015906,
+        "resample": 0.0165885
+      },
+      "best_rival": "cheap_review",
+      "ratio": [
+        1.910938976706262,
+        1.7380764854536979,
+        2.3934507678410117
+      ],
+      "verdict": "review loses (supported)"
+    },
+    {
+      "group": "File: long (median 4607 characters)",
+      "n": 25,
+      "scenarios": 7,
+      "ctg": {
+        "self_repair": 0.0103333875,
+        "strong_review": 0.020381508333333333,
+        "cheap_review": 0.008541876923076923,
+        "strong_patch": 0.0197344,
+        "strong_rewrite": 0.058047400000000006,
+        "resample": 0.012797538461538461
+      },
+      "best_rival": "cheap_review",
+      "ratio": [
+        2.3860690708701506,
+        1.4123443169221441,
+        3.908566872253052
+      ],
+      "verdict": "review loses (supported)"
+    },
+    {
+      "group": "File: short (median 4607 characters)",
+      "n": 25,
+      "scenarios": 7,
+      "ctg": {
+        "self_repair": 0.00350361,
+        "strong_review": 0.0083600625,
+        "cheap_review": 0.0037498399999999995,
+        "strong_patch": 0.008941714285714285,
+        "strong_rewrite": 0.018871714285714287,
+        "resample": 0.014537571428571427
+      },
+      "best_rival": "self_repair",
+      "ratio": [
+        2.386128164949866,
+        0.8009036623716702,
+        3.6637272477671727
+      ],
+      "verdict": "review behind, not proven"
+    },
+    {
+      "group": "Patch: longer than the break-even (248 tokens)",
+      "n": 12,
+      "scenarios": 6,
+      "ctg": {
+        "self_repair": 0.00478055,
+        "strong_review": 0.0115025875,
+        "cheap_review": 0.005010674999999999,
+        "strong_patch": 0.0135675,
+        "strong_rewrite": 0.03466466666666667,
+        "resample": 0.0222707
+      },
+      "best_rival": "self_repair",
+      "ratio": [
+        2.4061222035121483,
+        1.4268316669852539,
+        3.2891773045323904
+      ],
+      "verdict": "review loses (supported)"
+    },
+    {
+      "group": "Patch: shorter than the break-even (248 tokens)",
+      "n": 38,
+      "scenarios": 10,
+      "ctg": {
+        "self_repair": 0.007418325,
+        "strong_review": 0.01431592,
+        "cheap_review": 0.00636033,
+        "strong_patch": 0.01337425,
+        "strong_rewrite": 0.03537166666666666,
+        "resample": 0.011842288235294117
+      },
+      "best_rival": "cheap_review",
+      "ratio": [
+        2.2508140300896335,
+        1.5344857409058952,
+        3.661254902382733
+      ],
+      "verdict": "review loses (supported)"
+    }
+  ],
+  "policies": [
+    {
+      "policy": "Rewrite only",
+      "budget": 0.5,
+      "green": 0.0,
+      "green_ci": [
+        0.0,
+        0.0
+      ],
+      "usd": 0.0,
+      "ctg": Infinity
+    },
+    {
+      "policy": "Rewrite only",
+      "budget": 1,
+      "green": 0.48,
+      "green_ci": [
+        0.2711864406779661,
+        0.7714285714285715
+      ],
+      "usd": 0.01689356,
+      "ctg": 0.035194916666666666
+    },
+    {
+      "policy": "Rewrite only",
+      "budget": 2,
+      "green": 0.48,
+      "green_ci": [
+        0.2711864406779661,
+        0.7714285714285715
+      ],
+      "usd": 0.01689356,
+      "ctg": 0.035194916666666666
+    },
+    {
+      "policy": "Rewrite only",
+      "budget": 4,
+      "green": 0.48,
+      "green_ci": [
+        0.2711864406779661,
+        0.7714285714285715
+      ],
+      "usd": 0.01689356,
+      "ctg": 0.035194916666666666
+    },
+    {
+      "policy": "Patch, then rewrite",
+      "budget": 0.5,
+      "green": 0.48,
+      "green_ci": [
+        0.35294117647058826,
+        0.7037037037037037
+      ],
+      "usd": 0.00645056,
+      "ctg": 0.013438666666666666
+    },
+    {
+      "policy": "Patch, then rewrite",
+      "budget": 1,
+      "green": 0.48,
+      "green_ci": [
+        0.35294117647058826,
+        0.7037037037037037
+      ],
+      "usd": 0.00645056,
+      "ctg": 0.013438666666666666
+    },
+    {
+      "policy": "Patch, then rewrite",
+      "budget": 2,
+      "green": 0.54,
+      "green_ci": [
+        0.38235294117647056,
+        0.7741935483870968
+      ],
+      "usd": 0.01552976,
+      "ctg": 0.028758814814814813
+    },
+    {
+      "policy": "Patch, then rewrite",
+      "budget": 4,
+      "green": 0.54,
+      "green_ci": [
+        0.38235294117647056,
+        0.7741935483870968
+      ],
+      "usd": 0.01552976,
+      "ctg": 0.028758814814814813
+    },
+    {
+      "policy": "Self-repair, then rewrite (usual cascade)",
+      "budget": 0.5,
+      "green": 0.36,
+      "green_ci": [
+        0.20754716981132076,
+        0.6
+      ],
+      "usd": 0.002354064,
+      "ctg": 0.006539066666666666
+    },
+    {
+      "policy": "Self-repair, then rewrite (usual cascade)",
+      "budget": 1,
+      "green": 0.36,
+      "green_ci": [
+        0.20754716981132076,
+        0.6
+      ],
+      "usd": 0.002354064,
+      "ctg": 0.006539066666666666
+    },
+    {
+      "policy": "Self-repair, then rewrite (usual cascade)",
+      "budget": 2,
+      "green": 0.54,
+      "green_ci": [
+        0.38235294117647056,
+        0.7741935483870968
+      ],
+      "usd": 0.013190824,
+      "ctg": 0.02442745185185185
+    },
+    {
+      "policy": "Self-repair, then rewrite (usual cascade)",
+      "budget": 4,
+      "green": 0.54,
+      "green_ci": [
+        0.38235294117647056,
+        0.7741935483870968
+      ],
+      "usd": 0.013190824,
+      "ctg": 0.02442745185185185
+    },
+    {
+      "policy": "Self-repair, review, patch, rewrite (fixed)",
+      "budget": 0.5,
+      "green": 0.44,
+      "green_ci": [
+        0.3333333333333333,
+        0.6226415094339622
+      ],
+      "usd": 0.003902024,
+      "ctg": 0.008868236363636364
+    },
+    {
+      "policy": "Self-repair, review, patch, rewrite (fixed)",
+      "budget": 1,
+      "green": 0.58,
+      "green_ci": [
+        0.4426229508196721,
+        0.8108108108108109
+      ],
+      "usd": 0.008529,
+      "ctg": 0.014705172413793103
+    },
+    {
+      "policy": "Self-repair, review, patch, rewrite (fixed)",
+      "budget": 2,
+      "green": 0.58,
+      "green_ci": [
+        0.4426229508196721,
+        0.8108108108108109
+      ],
+      "usd": 0.01286596,
+      "ctg": 0.022182689655172415
+    },
+    {
+      "policy": "Self-repair, review, patch, rewrite (fixed)",
+      "budget": 4,
+      "green": 0.58,
+      "green_ci": [
+        0.4426229508196721,
+        0.8108108108108109
+      ],
+      "usd": 0.01740028,
+      "ctg": 0.03000048275862069
+    },
+    {
+      "policy": "Router without state",
+      "budget": 0.5,
+      "green": 0.58,
+      "green_ci": [
+        0.4883720930232558,
+        0.75
+      ],
+      "usd": 0.004744776,
+      "ctg": 0.00818064827586207
+    },
+    {
+      "policy": "Router without state",
+      "budget": 1,
+      "green": 0.66,
+      "green_ci": [
+        0.5571428571428572,
+        0.8285714285714286
+      ],
+      "usd": 0.008495802,
+      "ctg": 0.012872427272727274
+    },
+    {
+      "policy": "Router without state",
+      "budget": 2,
+      "green": 0.66,
+      "green_ci": [
+        0.5571428571428572,
+        0.8285714285714286
+      ],
+      "usd": 0.01187648,
+      "ctg": 0.017994666666666666
+    },
+    {
+      "policy": "Router without state",
+      "budget": 4,
+      "green": 0.66,
+      "green_ci": [
+        0.5571428571428572,
+        0.8285714285714286
+      ],
+      "usd": 0.01602984,
+      "ctg": 0.024287636363636362
+    },
+    {
+      "policy": "Router without review actions",
+      "budget": 0.5,
+      "green": 0.44,
+      "green_ci": [
+        0.3333333333333333,
+        0.6226415094339622
+      ],
+      "usd": 0.003902024,
+      "ctg": 0.008868236363636364
+    },
+    {
+      "policy": "Router without review actions",
+      "budget": 1,
+      "green": 0.52,
+      "green_ci": [
+        0.3979591836734694,
+        0.7435897435897436
+      ],
+      "usd": 0.0064298639999999995,
+      "ctg": 0.012365123076923076
+    },
+    {
+      "policy": "Router without review actions",
+      "budget": 2,
+      "green": 0.56,
+      "green_ci": [
+        0.4225352112676056,
+        0.7741935483870968
+      ],
+      "usd": 0.014557024,
+      "ctg": 0.025994685714285714
+    },
+    {
+      "policy": "Router without review actions",
+      "budget": 4,
+      "green": 0.56,
+      "green_ci": [
+        0.4225352112676056,
+        0.7741935483870968
+      ],
+      "usd": 0.014557024,
+      "ctg": 0.025994685714285714
+    },
+    {
+      "policy": "Router (full system)",
+      "budget": 0.5,
+      "green": 0.58,
+      "green_ci": [
+        0.4883720930232558,
+        0.75
+      ],
+      "usd": 0.004810554,
+      "ctg": 0.008294058620689654
+    },
+    {
+      "policy": "Router (full system)",
+      "budget": 1,
+      "green": 0.66,
+      "green_ci": [
+        0.5571428571428572,
+        0.8285714285714286
+      ],
+      "usd": 0.008319364,
+      "ctg": 0.01260509696969697
+    },
+    {
+      "policy": "Router (full system)",
+      "budget": 2,
+      "green": 0.66,
+      "green_ci": [
+        0.5571428571428572,
+        0.8285714285714286
+      ],
+      "usd": 0.012010966,
+      "ctg": 0.018198433333333333
+    },
+    {
+      "policy": "Router (full system)",
+      "budget": 4,
+      "green": 0.66,
+      "green_ci": [
+        0.5571428571428572,
+        0.8285714285714286
+      ],
+      "usd": 0.016164326,
+      "ctg": 0.02449140303030303
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Runner: running tasks.json using stabilization pipeline.
+Runner: executes tasks.json through the stabilization pipeline.
 
-How to use:
+Usage:
     python run_custom_tasks.py --tasks benchmarks/tasks.json
     python run_custom_tasks.py --tasks benchmarks/tasks.json --task-id T001
     python run_custom_tasks.py --tasks benchmarks/tasks.json --save-report report.json
@@ -22,7 +22,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 
 def extract_symbol(original_code: str) -> tuple[str | None, str]:
-    """Returns (name, type) — 'func' or 'class'."""
+    """Returns (name, type): 'func' or 'class'."""
     class_match = re.search(r'^class (\w+)', original_code, re.MULTILINE)
     if class_match:
         return class_match.group(1), 'class'
@@ -33,9 +33,11 @@ def extract_symbol(original_code: str) -> tuple[str | None, str]:
 
 
 def build_test_file(task: dict, output_dir: Path) -> Path:
+    """Generates a pytest file and conftest.py, then returns the test path."""
     original_code = task['original_code']
     symbol_name, symbol_type = extract_symbol(original_code)
 
+    # conftest.py adds output/ to sys.path so pytest can find solution.py
     conftest = output_dir / 'conftest.py'
     conftest.write_text(
         f"import sys\nfrom pathlib import Path\n"
@@ -50,12 +52,15 @@ def build_test_file(task: dict, output_dir: Path) -> Path:
         '',
     ]
 
+    # Import the required symbol
     if symbol_name:
         lines.append(f'from solution import {symbol_name}')
         lines.append('')
 
+    # Generate test functions
     for test_group in task.get('tests', []):
         test_name = test_group['name']
+        # Ensure the function name starts with test_
         if not test_name.startswith('test_'):
             test_name = 'test_' + test_name
         lines.append(f'def {test_name}():')
@@ -77,6 +82,7 @@ def build_test_file(task: dict, output_dir: Path) -> Path:
 
 
 def build_task_spec(task: dict, output_dir: Path) -> dict:
+    """Converts a record from tasks.json into a task_spec for run_pipeline."""
     original_code = task['original_code']
     symbol_name, symbol_type = extract_symbol(original_code)
     test_file = build_test_file(task, output_dir)
@@ -102,18 +108,18 @@ def run_tasks(tasks_path: str, task_id: str | None, save_report: str | None) -> 
     global PROJECT_ROOT
 
     tasks = json.loads(Path(tasks_path).read_text(encoding='utf-8'))
-    print(f'Loaded: {len(tasks)}')
+    print(f'Tasks loaded: {len(tasks)}')
 
     if task_id:
         tasks = [t for t in tasks if t['instance_id'] == task_id]
         if not tasks:
-            print(f'Task {task_id} not found')
+            print(f'Task {task_id} was not found')
             return 1
 
     try:
         from stabilization_loop.pipeline import run_pipeline
     except ImportError as e:
-        print(f'Error of import of pipeline {e}')
+        print(f'Failed to import the pipeline: {e}')
         print(f'PROJECT_ROOT: {PROJECT_ROOT}')
         return 1
 
@@ -174,8 +180,9 @@ def run_tasks(tasks_path: str, task_id: str | None, save_report: str | None) -> 
                 'elapsed_sec': round(elapsed, 2),
             })
 
+    # Final report
     print(f"\n\n{'='*60}")
-    print('Final report')
+    print('FINAL REPORT')
     print(f"{'='*60}")
     header = (
         f"{'ID':<8} "
@@ -231,12 +238,12 @@ def run_tasks(tasks_path: str, task_id: str | None, save_report: str | None) -> 
         for r in report
     )
 
-    print('\nStatistics')
+    print('\nSTATISTICS')
     print('-' * 40)
-    print(f'Average tokens : {avg_tokens:.0f}')
-    print(f'Average time  : {avg_time:.1f}s')
-    print(f'Average agents : {avg_agents:.2f}')
-    print(f'Total stab     : {total_stab}')
+    print(f'Average tokens: {avg_tokens:.0f}')
+    print(f'Average time: {avg_time:.1f}s')
+    print(f'Average agents: {avg_agents:.2f}')
+    print(f'Total stabilization cycles: {total_stab}')
     print(f'Oracle used    : {oracle_count}/{len(report)}')
     for diff in ['easy', 'medium', 'hard']:
         subset = [r for r in report if r['difficulty'] == diff]

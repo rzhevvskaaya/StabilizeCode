@@ -1,0 +1,38 @@
+{
+  "prices_checked": "MOCK MODELS - results are not evidence",
+  "models": {
+    "cheap": {
+      "provider": "mock",
+      "model": "mock-cheap",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "thinking": false,
+      "price": {
+        "input": 0.3,
+        "cached_input": 0.006,
+        "output": 1.2
+      }
+    },
+    "strong": {
+      "provider": "mock",
+      "model": "mock-strong",
+      "base_url": "https://api.duckduck.cloud/v1",
+      "api_key_env": "QWEN_API_KEY",
+      "send_temperature": false,
+      "price": {
+        "input": 2.0,
+        "cached_input": 0.2,
+        "output": 10.0
+      }
+    }
+  },
+  "experiment": {
+    "framework": "Flask",
+    "safety_prompt": "none",
+    "reveal_cwe": true,
+    "cheap_temperature": 0.7,
+    "hint_tokens": 150,
+    "hint_type": "action",
+    "resample_max": 8
+  }
+}

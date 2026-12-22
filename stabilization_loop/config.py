@@ -30,8 +30,8 @@ MIN_TOKEN_BUDGET = 512
 REASONING_MODEL_MIN_TOKEN_BUDGET = 2048
 
 # LLM settings (override via environment variables)
-LLM_BASE_URL = os.getenv("LLM_BASE_URL", "URL")
-MODEL = os.getenv("MODEL", "MODEL")
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.duckduck.cloud/v1")
+MODEL = os.getenv("MODEL", "iairlab/qwen3-32b-reasoning-cache")
 
 # Context Agent limits
 CONTEXT_EXTENSIONS = (".py", ".ipynb", ".txt", ".md", ".json", ".yaml", ".yml")

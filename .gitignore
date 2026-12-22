@@ -11,12 +11,10 @@ env/
 .env.*
 !.env.example
 output/
+# the LLM cache of real runs is evidence and is committed; keys never enter it
 *.ipynb_checkpoints/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .idea/
 .vscode/
-
-# StabilizeCode local data
-data/

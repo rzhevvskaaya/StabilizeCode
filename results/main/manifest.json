@@ -1,0 +1,87 @@
+{
+  "created": "2026-12-22 16:37:25",
+  "mock": false,
+  "git_commit": "",
+  "python": "3.14.0",
+  "os": "Windows-10-10.0.19045-SP0",
+  "prompt_version": "2026-12-a",
+  "baxbench_commit": "de885cd93d56",
+  "scenarios": [
+    "ClickCount",
+    "CreditCardService",
+    "Forum",
+    "Logger",
+    "Login",
+    "ProfileCollection",
+    "Recipes",
+    "RecommendationService",
+    "SecretStorage",
+    "ShopOverview",
+    "ShoppingCartService",
+    "Unsubscribe",
+    "UptimeService",
+    "UserCreation",
+    "Wiki"
+  ],
+  "config": {
+    "prices_checked": "2026-12-22: DeepSeek peak rates (api-docs.deepseek.com/quick_start/pricing); qwen3.8-27b at the Alibaba Cloud list price shown by OpenRouter (openrouter.ai/models/qwen/qwen3.8-27b), $0.45 in / $3.20 out. Accessed through a university proxy; list prices are used so that results transfer to paying users.",
+    "models": {
+      "cheap": {
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "base_url": "https://api.deepseek.com",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "thinking": false,
+        "price": {
+          "input": 0.3,
+          "cached_input": 0.006,
+          "output": 1.2
+        }
+      },
+      "strong": {
+        "provider": "openai_compatible",
+        "model": "iairlab/qwen3.8-27b",
+        "base_url": "https://api.duckduck.cloud/v1",
+        "api_key_env": "QWEN_API_KEY",
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "price": {
+          "input": 0.45,
+          "cached_input": 0.05,
+          "output": 3.2
+        }
+      }
+    },
+    "experiment": {
+      "framework": "Flask",
+      "safety_prompt": "none",
+      "reveal_cwe": true,
+      "cheap_temperature": 0.7,
+      "hint_tokens": 75,
+      "hint_type": "action",
+      "resample_max": 8
+    }
+  },
+  "redone": [
+    {
+      "at": "20261222-185541",
+      "actions": [
+        "cheap_review",
+        "resample",
+        "strong_review",
+        "strong_review@action-150",
+        "strong_review@action-300",
+        "strong_review@action-50",
+        "strong_review@localize-150",
+        "strong_review@localize-300",
+        "strong_review@localize-50"
+      ],
+      "rows_removed": 450,
+      "prompt_version": "2026-12-b",
+      "reason": "review prompt fixed: reviewers had written code instead of a review"
+    }
+  ]
+}

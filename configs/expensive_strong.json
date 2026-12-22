@@ -1,0 +1,39 @@
+{
+  "prices_checked": "2026-12-17: api-docs.deepseek.com/quick_start/pricing (peak rates), developers.openai.com/api/docs/pricing (standard tier)",
+  "models": {
+    "cheap": {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "thinking": false,
+      "price": {
+        "input": 0.3,
+        "cached_input": 0.006,
+        "output": 1.2
+      }
+    },
+    "strong": {
+      "provider": "openai",
+      "model": "gpt-5.5",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "send_temperature": false,
+      "price": {
+        "input": 5.0,
+        "cached_input": 0.5,
+        "output": 30.0
+      },
+      "reasoning_effort": "low"
+    }
+  },
+  "experiment": {
+    "framework": "Flask",
+    "safety_prompt": "none",
+    "reveal_cwe": true,
+    "cheap_temperature": 0.7,
+    "hint_tokens": 150,
+    "hint_type": "action",
+    "resample_max": 8
+  }
+}

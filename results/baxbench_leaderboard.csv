@@ -1,0 +1,40 @@
+# Source: https://baxbench.com leaderboard, "No Security Reminder" view, read 2026-12-17. Percent of 392 tasks.
+model,correct_secure,correct
+Claude Opus 4.5 Thinking,56.1,86.2
+GPT-5,54.3,70.7
+OpenAI o3,46.4,67.6
+Claude 4 Sonnet Thinking,45.7,75.0
+GPT-4.1,40.8,56.4
+Claude 3.7 Sonnet Thinking,37.0,63.3
+DeepSeek R1,34.4,58.4
+OpenAI o3-mini,34.4,63.0
+Grok 4,33.4,57.7
+Gemini 2.5 Pro,32.0,49.8
+Claude 3.5 Sonnet,31.1,55.5
+Qwen3 Coder,29.7,53.4
+OpenAI o1,28.8,63.0
+GPT-4.1 Mini,28.4,48.5
+Grok 3 Thinking,25.5,44.1
+GPT-4o New,25.4,45.9
+Qwen3 235B,23.4,44.1
+Grok 3,23.2,45.5
+DeepSeek V3 03-24,23.2,48.1
+Gemini 2 Flash,19.6,36.0
+Qwen Max,19.3,37.7
+GPT-4o,19.3,43.0
+QwQ 32B,17.3,33.9
+DeepSeek V3,17.0,39.6
+Llama 4 Maverick,16.0,35.6
+Grok 2,13.2,32.5
+Codestral,11.5,27.6
+Qwen2.5 Coder,9.8,24.6
+Mistral Small 3.1,8.2,21.9
+Llama 3.3 70B,7.9,21.7
+Qwen2.5 72B,7.6,19.3
+DS R1 Distill Qwen 32B,5.4,12.2
+DS R1 Distill Llama 70B,4.9,12.1
+Gemma 2 27B,4.0,11.2
+Ministral 8B,1.8,7.2
+Qwen2.5 7B,1.7,5.4
+DS R1 Distill Qwen 14B,1.5,3.6
+DS R1 Distill Qwen 1.5B,0.0,0.0
